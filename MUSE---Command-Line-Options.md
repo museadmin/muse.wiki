@@ -208,8 +208,8 @@ Muse is happy to find and cat any file deployed:
     ##
     ## Name                           : m_project_stop_cdx02o
     ## Author                         : Bradley Atkins
-    ## Description                    : Stop the store on a server in the
-    ## integration test harness.
+    ## Description                    : Stop the Data Store
+    ## 
     ## Date                           : 09/04/2013
     ## Status                         : Reviewed [n]
     ##                                  Tested [n]
