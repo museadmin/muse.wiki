@@ -23,3 +23,17 @@ As so many options are available with MUSE, with more to come, a mnemonic orient
     muse -gb|--get-baseline [tag]  :Get [tagged] baseline of expected results files
     muse -grep <string>            :Find occurrences of string in muse repository
     muse -h|--help
+    muse -lf                       :List all muse common functions
+    muse -lf [%pattern]            :List all muse common functions 'like' pattern
+    muse -lp [%pattern]            :List all muse plugins 'like' pattern
+    muse -lr [%pattern]            :List all results directories 'like' pattern
+    muse -ls [%pattern]            :List all muse suites 'like' pattern
+    muse -mdb|--mdatabase          :Login to the master database for the last run
+    muse -s|--show                 :Show current results tag
+    muse -sdb|--sdatabase          :Login to the slave database for the last run
+    muse -t|--tag  [name]          :Set current results tag to name
+    muse -vp <name>                :View content of plugin 'name'
+    muse -vip <name>               :Edit plugin 'name'in vi
+    muse -vs <name>                :View suite 'name'
+    muse -vis <name>               :Edit suite 'name' in vi
+
