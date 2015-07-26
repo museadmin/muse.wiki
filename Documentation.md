@@ -1,0 +1,5 @@
+# Welcome to the MUSE documentation area.
+
+Here I have added articles to help you get to grips with how MUSE works. The articles are designed to feed into each other and follow a logical progression from an introduction to the MUSE components, (Suites and Plugins) through to more advanced usage and video tutorials showing MUSE in action.
+
+## User Guide
