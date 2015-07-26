@@ -57,6 +57,7 @@ The next generation of MUSE implements a more formal grouping of these options. 
     m_project_x_stop_cdx
 
     m_project_x_stop_cdx01o
+    etc.
 
 ###Search for a Suite %LIKE Pattern
 
@@ -66,3 +67,38 @@ The next generation of MUSE implements a more formal grouping of these options. 
     ==============================================================================
     ms_project_clear_all_and_load_mobile_logs
     ms_project_clear_all_and_load_protocol_logs
+    etc.
+
+###Test Tags
+
+Show the current tag:
+
+    [brad@cdx01o .muse_dev]$ muse -s
+
+    Current user tag - default
+
+Set the tag:
+
+    brad@cdx01o .muse_dev]$ muse -t demo
+
+    [brad@cdx01o .muse_dev]$ muse -s
+
+    Current user tag - demo
+
+##Run a single Plugin
+
+Demonstrates that the user tag has been set in the header
+
+    [brad@cdx01o .muse_dev]$ muse m_project_stop_cdx01o
+    ==============================================================================
+    Status: Commencing MUSE run
+    Start: Sun Jun 29 16:41:00 BST 2014
+    Master: cdx01o
+    User Tag: demo
+    Sys Tag: 140629164100
+    ==============================================================================
+    16:41:02: - m_project_stop_cdx01o                                     (cdx01o)
+    ==============================================================================
+    Status: Completed WITHOUT problems
+    Finish Time: Sun Jun 29 16:41:10 BST 2014
+    ==============================================================================
