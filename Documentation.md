@@ -5,7 +5,7 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 ##User Guide 
 [CMD Line Options](https://github.com/museadmin/muse/wiki/MUSE---Command-Line-Options)
 
-#TODO -
+#TODO - Copy documentation over to TWIKI from personal site
 
 ##Developer Guide
 
