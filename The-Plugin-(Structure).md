@@ -74,14 +74,14 @@ The master state machine waits for the connection manager to establish connectio
     CREATE TABLE muse_hosts
     (
         muse_hosts_id INTEGER PRIMARY KEY,
-        cluster_fqdn CHAR NOT NULL,                     -- Fully Qualified Domain name of cluster
-        sname CHAR NOT NULL,                              -- Short name for server
-        server_fqdn CHAR NOT NULL,                      -- Fully Qualified Server Name
-        server_type CHAR NOT NULL,                      -- Hostgroup (e.g. If Puppet managed) / server type
-        os CHAR NOT NULL,                                     -- Operating System
-        ip CHAR NOT NULL,                                      -- IP address of server
-        muse CHAR DEFAULT 'Y',                             -- If host has MUSE installed
-        cluster_type CHAR DEFAULT 'QA'                 -- Cluster type - QA DEV PRODUCTION
+        cluster_fqdn CHAR NOT NULL,         -- Fully Qualified Domain name of cluster
+        sname CHAR NOT NULL,                -- Short name for server
+        server_fqdn CHAR NOT NULL,          -- Fully Qualified Server Name
+        server_type CHAR NOT NULL,          -- Hostgroup (e.g. If Puppet managed) / server type
+        os CHAR NOT NULL,                   -- Operating System
+        ip CHAR NOT NULL,                   -- IP address of server
+        muse CHAR DEFAULT 'Y',              -- If host has MUSE installed
+        cluster_type CHAR DEFAULT 'QA'      -- Cluster type - QA DEV PRODUCTION
     );
  
 **M_GREP_PATTERN**
