@@ -14,6 +14,8 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 
 [The Plugin (Error Handling)](https://github.com/museadmin/muse/wiki/The-Plugin-(Error-Handling))
 
+[The Plugin (Report Summarisation)](https://github.com/museadmin/muse/wiki/The-Plugin-(Report-Summarisation))
+
 ###Suites
 
 ###MUSE Variable Handling
