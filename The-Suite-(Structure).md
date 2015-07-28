@@ -24,7 +24,7 @@ Consequently the header is much simpler.
 
 ##The Header
 
-[mailcontrol@dev01o .muse_dev]$ muse -cat ms_demo_hello
+    [mailcontrol@dev01o .muse_dev]$ muse -cat ms_demo_hello
     ##############################################################
     ##
     ## Name        : ms_demo_hello
