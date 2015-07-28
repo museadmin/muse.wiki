@@ -46,7 +46,7 @@ The keyword WAIT is used to force MUSE to wait for an implicit background group 
     m_plugin_1 m_plugin_2 WAIT
     m_plugin_3
 
-In this example, MUSE will wait for the two background plugins to both complete prior to moving on to executing **m_plugin_3**. This is a much more common scenario than the previous example.
+In this example, MUSE will wait for the two background plugins, running in parallel, to both complete prior to moving on to executing **m_plugin_3**. This is a much more common scenario than the previous example.
 
 ## Run Single Plugin or Suite in Background (explicit)
 
