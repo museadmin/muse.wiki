@@ -10,6 +10,7 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 ##Developer Guide
 
 ###Plugins
+[The Plugin (Structure)](https://github.com/museadmin/muse/wiki/The-Plugin-(Structure))
 
 ###Suites
 
@@ -20,4 +21,3 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 ##Conventions
 
 ##Design Documents
-
