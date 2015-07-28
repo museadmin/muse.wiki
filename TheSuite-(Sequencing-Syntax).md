@@ -54,7 +54,7 @@ In this example, MUSE will wait for the two background plugins, running in paral
     m_plugin_1 BG
     m_plugin_2
 
-The single plugin, **m_plugin_1**, is executed in the background. MUSE does not wait for completion before executing next line. You can of course use the keywords BG and WAIT together in this scenario, but that would be functionally identical to running it as a foreground job.
+The single plugin, **m_plugin_1**, is executed in the background. MUSE does not wait for completion before executing next line. You can of course use the keywords **BG** and **WAIT** together in this scenario, but that would be functionally identical to running it as a foreground job.
 
 # Summary
 
@@ -78,7 +78,7 @@ Running suites sequentially is identical to running plugins sequetially:
 
 Each suite is run sequentially as a foreground task and MUSE waits for the suite to complete before executing the next.
 
-**NOTE:** Either of these suites can contain any number of plugins and suites within them. In the example shown, if ms_suite_1 contained two plugins and a suite embedded within it, then all would have to complete in the correct sequence before ms_suite_2 is executed. Such embedded suites can of course contain any number of foreground and background components as well.
+**NOTE:** Either of these suites can contain any number of plugins and suites within them. In the example shown, if **ms_suite_1** contained two plugins and a suite embedded within it, then all would have to complete in the correct sequence before **ms_suite_2** is executed. Such embedded suites can of course contain any number of foreground and background components as well.
 
 So take the time to understand that these two lines might be expressing the run order for hundreds of components.
 
