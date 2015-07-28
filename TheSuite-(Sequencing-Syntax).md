@@ -14,7 +14,7 @@ It would be pointless for example, to write down all of the notes required to pl
 
 The sequence that the MUSE Plugins are executed in is determined by their postition in the MUSE Suite. The plugins are postioned according to the following simple rules:
 
-Run plugins sequentially
+## Run plugins sequentially
 
 To run two plugins in a simple sequence where each is run as a foreground job and MUSE waits for each to complete before executing the next, simply list the plugin names on consecutive lines:
 
@@ -38,7 +38,7 @@ In the example shown, **m_plugin_1** and **m_plugin_2** are executed in parallel
 
 Implicit background groups are useful for launching asynchronous tasks in the background while the main suite moves on with the primary task in hand.
 
-Run Plugins as Implicit Background Group and Wait for Completion
+##Run Plugins as Implicit Background Group and Wait for Completion
 
 The keyword WAIT is used to force MUSE to wait for an implicit background group to complete:
 
