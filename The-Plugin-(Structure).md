@@ -70,19 +70,19 @@ Blank	 	Runs locally on master
 
 The master state machine waits for the connection manager to establish connections to all of the servers involved in a run prior to executing any plugins. So if the user has not updated this table and a server no longer exists, MUSE will time out and report an error.
 
-sqlite> .schema muse_hosts
-CREATE TABLE muse_hosts
-(
-    muse_hosts_id INTEGER PRIMARY KEY,
-    cluster_fqdn CHAR NOT NULL,                     -- Fully Qualified Domain name of cluster
-    sname CHAR NOT NULL,                              -- Short name for server
-    server_fqdn CHAR NOT NULL,                      -- Fully Qualified Server Name
-    server_type CHAR NOT NULL,                      -- Hostgroup (e.g. If Puppet managed) / server type
-    os CHAR NOT NULL,                                     -- Operating System
-    ip CHAR NOT NULL,                                      -- IP address of server
-    muse CHAR DEFAULT 'Y',                             -- If host has MUSE installed
-    cluster_type CHAR DEFAULT 'QA'                 -- Cluster type - QA DEV PRODUCTION
-);
+    sqlite> .schema muse_hosts
+    CREATE TABLE muse_hosts
+    (
+        muse_hosts_id INTEGER PRIMARY KEY,
+        cluster_fqdn CHAR NOT NULL,                     -- Fully Qualified Domain name of cluster
+        sname CHAR NOT NULL,                              -- Short name for server
+        server_fqdn CHAR NOT NULL,                      -- Fully Qualified Server Name
+        server_type CHAR NOT NULL,                      -- Hostgroup (e.g. If Puppet managed) / server type
+        os CHAR NOT NULL,                                     -- Operating System
+        ip CHAR NOT NULL,                                      -- IP address of server
+        muse CHAR DEFAULT 'Y',                             -- If host has MUSE installed
+        cluster_type CHAR DEFAULT 'QA'                 -- Cluster type - QA DEV PRODUCTION
+    );
  
 **M_GREP_PATTERN**
 This field allows the developer to customise what constitutes an error on a per-plugin basis. So for example, if testing a mail, relay you might change the pattern to detect the word "Quarantined" as an error. 
