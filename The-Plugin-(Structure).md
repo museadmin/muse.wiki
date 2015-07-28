@@ -121,6 +121,7 @@ Shortcut	Result
                 e.g. To remove known false positives
  
 **Example Plugin**
+
 Here is an example plugin that sets the target server's environment in Foreman to that required for an upgrade. Note the explicite calls to m_fail with an error code of 2, (Fatal Error). As failing to set the host's environment correctly prior to upgrade is a fatal error, we would want MUSE to exit rather than carry on executing the next plugins in the suite. Notice also that the call to m_fail references the plugin using the SCRIPT_NAME variable.
 
 The plugin also references several user defined run time variables, more on these in the section on variable handling and scope.
@@ -146,8 +147,10 @@ The plugin also references several user defined run time variables, more on thes
     # Validation
     #======================================
     m_get_tmp_file ${SCRIPT_NAME} TMPFILE1
-    [[ -n ${M_RUN_TARGET_ENV} ]] || m_fail 2 "Error: Target environment not set. M_RUN_TARGET_ENV expected (${SCRIPT_NAME})"
-    [[ -n ${M_RUN_CURRENT_HOST} ]] || m_fail 2 "Error: Current host not set. M_RUN_CURRENT_HOST expected (${SCRIPT_NAME})"
+    [[ -n ${M_RUN_TARGET_ENV} ]] || 
+        m_fail 2 "Error: Target environment not set. M_RUN_TARGET_ENV expected (${SCRIPT_NAME})"
+    [[ -n ${M_RUN_CURRENT_HOST} ]] || 
+        m_fail 2 "Error: Current host not set. M_RUN_CURRENT_HOST expected (${SCRIPT_NAME})"
  
     if host ${M_RUN_CURRENT_HOST} > "${TMPFILE1}"
     then
@@ -161,9 +164,10 @@ The plugin also references several user defined run time variables, more on thes
     #======================================
     # Get the environment id and update host
     #======================================
-    ENV_ID=$(m_get_environment_id ${M_RUN_TARGET_ENV}) || m_fail 2 "Error: Failed to recover environment id 
-for env (${M_RUN_TARGET_ENV}) (${SCRIPT_NAME})"   
+    ENV_ID=$(m_get_environment_id ${M_RUN_TARGET_ENV}) || 
+        m_fail 2 "Error: Failed to recover environment id for env (${M_RUN_TARGET_ENV}) (${SCRIPT_NAME})"   
+    
     m_set_host_env ${ENV_ID} ${THIS_HOST} || 
-        m_fail 2 "Error: Failed to set environment. ID = (${ENV_ID}) Environment  = (${M_RUN_TARGET_ENV}) (${SCRIPT_NAME})"
+        m_fail 2 "Error: Failed to set environment. ID = (${ENV_ID}) Environment = (${M_RUN_TARGET_ENV) (${SCRIPT_NAME})"
  
     echo " Success: Environment set to ${M_RUN_TARGET_ENV} for host ${M_RUN_CURRENT_HOST}"
