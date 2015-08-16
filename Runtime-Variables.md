@@ -1,6 +1,6 @@
 # Introduction
 
-p to this point, we have introduced the reader to the MUSE automation harness and provided them with sufficient knowledge to implement powerful suites of plugins that can sequence tasks across a distributed cluster of servers. However, if we left it there, the MUSE developer would find that they needed to duplicate a lot of plugins because there is no way to parameterise them.  
+Up to this point, we have introduced the reader to the MUSE automation harness and provided them with sufficient knowledge to implement powerful suites of plugins that can sequence tasks across a distributed cluster of servers. However, if we left it there, the MUSE developer would find that they needed to duplicate a lot of plugins because there is no way to parameterise them.  
 
 For example:
 
@@ -16,9 +16,9 @@ The command to shutdown the service is:
 
 We begin by creating a plugin to stop the service:
 
-'##############################################################
-##
-## Name              : m_project_stop_service'
+`##############################################################`
+`##`
+`## Name              : m_project_stop_service`
     ## Author            : Bradley Atkins
     ## Description       : Stop the service on an cdx server
     ##                     
