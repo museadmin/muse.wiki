@@ -211,7 +211,7 @@ When prepared for execution, the plugin looks like this:
         m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
     echo "finished" > "${PLUGIN_CTL}"
 
-If you look at the export statements highlighted in bold, you will see that first the suite level values for the variables are exported, then the overriden values. Therefor, the plugin sees the correct values and passes the test.
+If you look at the export statements for the two variables shown above, you will see that first the suite level values for the variables are exported, then the overriden values. Therefor, the plugin sees the correct values and passes the test.
 
 # Special Cases
 
