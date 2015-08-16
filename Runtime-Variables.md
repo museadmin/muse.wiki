@@ -16,9 +16,9 @@ The command to shutdown the service is:
 
 We begin by creating a plugin to stop the service:
 
-    ##############################################################
-    ##
-    ## Name              : m_project_stop_service
+'##############################################################
+##
+## Name              : m_project_stop_service'
     ## Author            : Bradley Atkins
     ## Description       : Stop the service on an cdx server
     ##                     
