@@ -219,11 +219,11 @@ Usage for the first two reserved variable names is shown above in the unit test 
 
 ## M_RUN_HOST
 
-When initially parsing the command line, MUSE expands each suite file and analyses where each is going to be run. If it finds that a plugin has its JOB_HOST set to M_RUN_HOST it sets that as the host in its internal database. The reason being that at this point it has not yet analysed the scope of the runtime variables. It is only after it is aware of the scope of each runtime variable that it can then update the database with the actual host.
+When initially parsing the command line, MUSE expands each suite file and analyses where each is going to be run. If it finds that a plugin has its **JOB_HOST** set to **M_RUN_HOST** it sets that as the host in its internal database. The reason being that at this point it has not yet analysed the scope of the runtime variables. It is only after it is aware of the scope of each runtime variable that it can then update the database with the actual host.
 
-So for this reason, M_RUN_HOST is reserved as a special name.
+So for this reason, **M_RUN_HOST** is reserved as a special name.
 
-Keep in mind that M_RUN_HOST, when defined at suite level, is in scope for all of its members.
+Keep in mind that **M_RUN_HOST**, when defined at suite level, is in scope for all of its members.
 
 ## rf (Run files)
 
@@ -231,11 +231,11 @@ A runtime variable called rf is expected to be set to a runfile. Runfiles are us
 
 Runfiles contain declarations in this form:
 
-VariableName="Value"
+`VariableName="Value"`
 
 One entry per line. In this way you can add hundreds of variables if needed and they will be restrained in scope in the same way as described above.
 
-NOTE:
+**NOTE:**
 
 There is a potential for a security loophole here. If you set the runfile variable to point to a file outside of MUSE's repository, e.g. /tmp or the user's home directory then you are allowing the users to define the value of the enclosed variables. Effectively turning them into a hybrid variable type that is part runtime and part user variable. 
 
