@@ -239,4 +239,4 @@ NOTE:
 
 There is a potential for a security loophole here. If you set the runfile variable to point to a file outside of MUSE's repository, e.g. /tmp or the user's home directory then you are allowing the users to define the value of the enclosed variables. Effectively turning them into a hybrid variable type that is part runtime and part user variable. 
 
-This is not good practice and should be unnecessary. See MUSE Variables (Introduction and Scope) for a discussion on user variables.
+This is not good practice and should be unnecessary. See [MUSE Variables (Introduction)](https://github.com/museadmin/muse/wiki/MUSE-Variables-–-Introduction) for a discussion on user variables.
