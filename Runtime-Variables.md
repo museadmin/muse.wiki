@@ -16,23 +16,23 @@ The command to shutdown the service is:
 
 We begin by creating a plugin to stop the service:
 
-##############################################################
-##
-## Name              : m_project_stop_service
-## Author            : Bradley Atkins
-## Description       : Stop the service on an cdx server
-##                     
-## Date              : 09/04/2013
-## Args              :
-## Status            : Reviewed [n]
-##                     Tested   [n]
-##                     Released [n]
-##
-## M_JOB_HOST CDX
-## M_GREP_PATTERN "^[[:alnum:]]+: |^/.*: |error|info"
-##
-##############################################################
-SCRIPT_NAME=m_project_stop_service
+    ##############################################################
+    ##
+    ## Name              : m_project_stop_service
+    ## Author            : Bradley Atkins
+    ## Description       : Stop the service on an cdx server
+    ##                     
+    ## Date              : 09/04/2013
+    ## Args              :
+    ## Status            : Reviewed [n]
+    ##                     Tested   [n]
+    ##                     Released [n]
+    ##
+    ## M_JOB_HOST CDX
+    ## M_GREP_PATTERN "^[[:alnum:]]+: |^/.*: |error|info"
+    ##
+    ##############################################################
+    SCRIPT_NAME=m_project_stop_service
    
 
     echo "Stopping service"
