@@ -23,6 +23,7 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 #TODO - Copy documentation over to TWIKI from personal site
 
 ###MUSE Variable Handling
+[MUSE Variables (Introduction)](https://github.com/museadmin/muse/wiki/MUSE-Variables-–-Introduction)
 
 ###Low Level Components
 
