@@ -16,9 +16,9 @@ The command to shutdown the service is:
 
 We begin by creating a plugin to stop the service:
 
-`##############################################################`
-`##`
-`## Name              : m_project_stop_service`
+    ##############################################################
+    ##
+    ## Name              : m_project_stop_service
     ## Author            : Bradley Atkins
     ## Description       : Stop the service on an cdx server
     ##                     
@@ -159,8 +159,10 @@ The plugin tests that these values are in scope like so:
     echo "MSV1 = ${MSV1}"
     echo "MSV2 = ${MSV2}"
 
-    [[ ${MSV1} == "vor1" ]] || m_fail 1 "MSV1 Failed validation (${SCRIPT_NAME})"
-    [[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
+    [[ ${MSV1} == "vor1" ]] || 
+        m_fail 1 "MSV1 Failed validation (${SCRIPT_NAME})"
+    [[ ${MSV2} == "vor2" ]] || 
+        m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
 
  You can see that the plugin tests that the overriden values are set for it and throws a non fatal error if they are not. 
 
@@ -201,8 +203,10 @@ When prepared for execution, the plugin looks like this:
     SCRIPT_NAME=m_arg_2a
     echo "MSV1 = ${MSV1}"
     echo "MSV2 = ${MSV2}"
-    [[ ${MSV1} == "vor1" ]] || m_fail 2 "MSV1 Failed validation (${SCRIPT_NAME})"
-    [[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
+    [[ ${MSV1} == "vor1" ]] || 
+        m_fail 2 "MSV1 Failed validation (${SCRIPT_NAME})"
+    [[ ${MSV2} == "vor2" ]] || 
+        m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
     echo "finished" > "${PLUGIN_CTL}"
 
 If you look at the export statements highlighted in bold, you will see that first the suite level values for the variables are exported, then the overriden values. Therefor, the plugin sees the correct values and passes the test.
