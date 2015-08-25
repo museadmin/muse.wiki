@@ -19,7 +19,7 @@ Embedding the command to launch the slave as a background process under **nohup*
 
 See - [Single Purpose Keys](https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Authentication_Keys) for further information on this subject.
 
-The reason that this is a secure method of operation is simple, _MUSE will only run plugins and suites that have been deployed beforehand_. Therefore, everything that MUSE does, has been tested and signed off, before it makes it onto the production estate.
+The reason that this is a secure method of operation is simple, _MUSE will only run plugins and suites that have been deployed beforehand_. Therefore, everything that MUSE does has been tested and signed off, before it makes it onto the production estate.
 
 ## musemsg
 
@@ -30,6 +30,8 @@ The **musemsg** account is used by both the slave and the master to implement th
 This command restricts the key in such a way that it can only be used to write to a directory on the target server. This user does not require elevated permissions. The master and slaves should create the messaging directories with write permission for this user.
 
 NOTE: This user can write to other directories if the server has not been properly secured by the judicious application of Linux file permissions.
+
+---
 
 # LDAP
 ## sshPublicKey
