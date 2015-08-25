@@ -31,7 +31,7 @@ NOTE: This user can write to other directories if the server has not been proper
 
 # LDAP
 
-In the development environment used to create MUSE, I used a file to define the users. One oddity was that the SSH Public Key had to be defined as a single line of text. Unlike the other accounts used on the system which used the more normal, block definition of the key. Presumably this is a limitation of the sshPublicKey item used in LDAP databases.
+In the development environment used to create MUSE, I used a file to define the users. One oddity was that the SSH Public Key had to be defined as a single line of text. Unlike the other accounts used on the system which used the more normal, block definition of the key. Presumably this is a limitation of the sshPublicKey item used in LDAP databases, when using an embedded command.
 
 >    dn: uid=musemsg,ou=people,dc=mailcontrol,dc=com
 >    uid: musemsg
