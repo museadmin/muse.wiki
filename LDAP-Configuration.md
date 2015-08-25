@@ -13,11 +13,13 @@ The **museslave** user account is used to launch the slaves on the target server
 
 >    sshPublicKey: command="nohup /usr/local/bin/muse_root/slave/system/slave ${SSH_ORIGINAL_COMMAND} /dev/null 2>&1 </dev/null &",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss
 
-With the **museslave** account required to run with elevated permissions, it is vital that we ensure that it is not possible to establish a terminal session using these credentials, or we run the risk of opening a security hole.
+With the **museslave** account required to run with elevated permissions, it must belong to a group with sudo permission to run anything on the target server. It is vital that we ensure that it is not possible to establish a terminal session using these credentials, or we run the risk of opening a security hole.
 
 Embedding the command to launch the slave as a background process under **nohup**, allows us to meet this requirement. In addition to using an ssh connection to launch the slave and immediately exit the connection, the master passes various environment variables, connection information and a session ID. These are passed to the slave as the SSH variable ${SSH_ORIGINAL_COMMAND}.
 
 See - [Single Purpose Keys](https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Authentication_Keys) for further information on this subject.
+
+The reason that this is a secure method of operation is simple, _MUSE will only run plugins and suites that have been deployed beforehand_. Therefore, everything that MUSE does, has been tested and signed off, before it makes it onto the production estate.
 
 ## musemsg
 
@@ -30,6 +32,7 @@ This command restricts the key in such a way that it can only be used to write t
 NOTE: This user can write to other directories if the server has not been properly secured by the judicious application of Linux file permissions.
 
 # LDAP
+## sshPublicKey
 
 In the development environment used to create MUSE, I used a file to define the users. One oddity was that the SSH Public Key had to be defined as a single line of text. Unlike the other accounts used on the system which used the more normal, block definition of the key. Presumably this is a limitation of the sshPublicKey item used in LDAP databases, when using an embedded command.
 
@@ -51,3 +54,13 @@ In the development environment used to create MUSE, I used a file to define the 
 
 
 Note that the sshPublicKey shown above is severely truncated for brevity and security. The command and key are all one line with a single space either side of **ssh-dss**.
+
+## Groups
+
+### musedev
+
+The group **musedev** is required to control access to the development directory. The development directory allows users to create plugins and suites on the fly. While a highly desirable feature from the Rapid Application Development perspective, this would constitute a security loophole in Production.
+
+### museadmin
+
+This group has elevated permissions within the application itself.
