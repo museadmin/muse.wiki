@@ -35,12 +35,9 @@ In the development environment used to create MUSE, I used a file to define the 
 
 ## Normal Key Definition Layout for LDAP sshPublicKey Item 
 >    createTimestamp: 20070502153936Z
->    sshPublicKey: ssh-dss AAAAB3NzaC1kc3MAAACAX9dvq71+4mUE9bp9xV3J0BSowJiGWKX/4RFX
- zjQ73W36vxvKBz1A9In59NiQyH4ocXkf+Gx51A2kKhe2Fw8JYY/QfiCjVVhFf6S0+FDSbAF5AwrRz
- dQ8Vd0IC4r3AyYl2syJEr840n0X4WzCrZfdCgMHt7NEjyZBebotnOP7AsUAAAAVAID736/ivUc/lW
->                                     -*-
->     IoFdIpwYXB2GVy1QX5/bKwKXxGUchvrjlFeoXKDZRt00h6eWy35Khw9piyDNByml7pWyNX190k8LD
- jRKyf0uCBZXS/Fe6zdy+JtBZG86vr7nJ4BJq+VJSw1t4k1x1J+h3/DpvHC dsa-key-20070508
+>    sshPublicKey: ssh-dss AAAAB3NzaC1kc3MAAACAX9dvq7
+ zjQ73W36vxvKBz1A9In59NiQyH4ocXkf+Gx51A2kKhe2Fw8JYY/Q
+ dQ8Vd0IC4r3AyYl2syJEr840n0X4WzCrZfdCgMHt7NEjyZBebotn  etc.
 
 ## Layout for Single Purpose Key Must be Single Line
 >    sshPublicKey: command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss AAAAB3NzaC1kc3MAAACBAOnhQfrlRAaRYs4BJvHogLdbQOF+v4BpQDoNYmveFsFG7Kf0hiyL2VLQq5X7SCedoCDEmRccsXnJ9IulZtcGLOf1RJEyn8oYjlghAT4es+m3DZHYNxXSBg9bp2Mmvi1Jge6OakEFJXCFWIRbmOFylt6QDNOlvgnws4EqLf7lKOHjAAAAFQCQGPePxm3Uai0DRBnJ5VeBbmQCGwAAAIEAx3JmlvE **etc.**
