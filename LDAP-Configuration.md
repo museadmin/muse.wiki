@@ -11,7 +11,7 @@ MUSE uses two user accounts for its operation:
 The **museslave** user account is used to launch the slaves on the target servers. The ssh public key is defined in the LDAP database and contains an embedded command that only allows the key to be used to launch the slave. This is important as the slave needs to run with elevated permissions.
 
 <blockquote>
-    sshPublicKey: command="nohup /usr/local/bin/muse_root/slave/system/slave ${SSH_ORIGINAL_COMMAND} >/dev/null 2>&1 </dev/null &",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss
+    sshPublicKey: command="nohup /usr/local/bin/muse_root/slave/system/slave ${SSH_ORIGINAL_COMMAND} \>/dev/null 2>&1 </dev/null &",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss
 <blockquote>
 
 See - [Single Purpose Keys](https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Authentication_Keys) for further information on this subject.
