@@ -15,6 +15,16 @@ The **museslave** user account is used to launch the slaves on the target server
 
 With the **museslave** account required to run with elevated permissions, it is vital that we ensure that it is not possible to establish a terminal session using these credentials, or we run the risk of opening a security hole.
 
+Embedding the command to launch the slave as a background process under **nohup**, allows us to meet this requirement. In addition to using an ssh connection to launch the slave and immediately exit the connection, the master passes various environment variables, connection information and a session ID. These are passed to the slave as the SSH variable ${SSH_ORIGINAL_COMMAND}.
+
 See - [Single Purpose Keys](https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Authentication_Keys) for further information on this subject.
 
 ## musemsg
+
+The **musemsg** account is used by both the slave and the master to implement the messaging framework. Again this uses a single purpose key:
+
+>command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty
+
+This command restricts the key in such a way that it can only be used to write to a directory on the target server. This user does not require elevated permissions. The master and slaves should create the messaging directories with write permission for this user.
+
+NOTE: This user can write to other directories if the server has not been properly secured by the judicious application of Linux file permissions.
