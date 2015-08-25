@@ -31,13 +31,25 @@ NOTE: This user can write to other directories if the server has not been proper
 
 # LDAP
 
-In the development environment used to create MUSE, I used a file to define the users. One oddity was that the SSH Public Key had to be defined as a single line of text. Unlike the other accounts used on the system which used the more normal, block definition of the key:
+In the development environment used to create MUSE, I used a file to define the users. One oddity was that the SSH Public Key had to be defined as a single line of text. Unlike the other accounts used on the system which used the more normal, block definition of the key. Presumably this is a limitation of the sshPublicKey item used in LDAP databases.
 
-## Normal Key Definition Layout for LDAP sshPublicKey Item 
->    createTimestamp: 20070502153936Z
->    sshPublicKey: ssh-dss AAAAB3NzaC1kc3MAAACAX9dvq7
- zjQ73W36vxvKBz1A9In59NiQyH4ocXkf+Gx51A2kKhe2Fw8JYY/Q
- dQ8Vd0IC4r3AyYl2syJEr840n0X4WzCrZfdCgMHt7NEjyZBebotn  etc.
+>    dn: uid=musemsg,ou=people,dc=mailcontrol,dc=com
+>    uid: musemsg
+>    cn: musemsg
+>    objectClass: account
+>    objectClass: posixAccount
+>    objectClass: ldapPublicKey
+>    objectClass: top
+>    objectClass: shadowAccount
+>    loginShell: /bin/bash
+>    uidNumber: 1301
+>    homeDirectory: /home/musemsg
+>    host: *
+>    creatorsName: cn=manager,dc=bradleyatkins,dc=com
+>    createTimestamp: 20070502153935Z
+>    **sshPublicKey: command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss AAAAB3NzaC1kc3MAAACBAOnhQfrlRAaRYs4BJvHogLdbQOF+v4BpQDoNYmveFsFG7Kf0hiyL2VLQq5X7SCedoCDEmRccsXnJ9IulZtcGLOfaJAc9MuLm63npW/ez1SlgY+LCPn+yY4rGymJI/sT00T8Ejf6W9gimMZzvzg8yNnMAkZDEC2gRiG6c87P6cJ45WdT9Eo7/2wsfsRGUwZ+q9mX3E3SO3NVQM+5FmfxXl71Ez7VgcXsh0Mh/wOXdaciaH/d**
+>    gidNumber: 500
+>    modifiersName: cn=manager,dc=bradleyatkins,dc=com
+>    modifyTimestamp: 20130415143849Z
 
-## Layout for Single Purpose Key Must be Single Line
->    sshPublicKey: command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss AAAAB3NzaC1kc3MAAACBAOnhQfrlRAaRYs4BJvHogLdbQOF+v4BpQDoNYmveFsFG7Kf0hiyL2VLQq5X7SCedoCDEmRccsXnJ9IulZtcGLOf1RJEyn8oYjlghAT4es+m3DZHYNxXSBg9bp2Mmvi1Jge6OakEFJXCFWIRbmOFylt6QDNOlvgnws4EqLf7lKOHjAAAAFQCQGPePxm3Uai0DRBnJ5VeBbmQCGwAAAIEAx3JmlvE **etc.**
+Note that the sshPublicKey shown above is severely truncated for brevity and security. The command and key are all one line with a single space between **ssh-dss** and the start of the key **AAAAB3Nza**.
