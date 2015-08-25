@@ -12,4 +12,5 @@ The **museslave** user account is used to launch the slaves on the target server
 <blockquote>
     sshPublicKey: command="nohup /usr/local/bin/muse_root/slave/system/slave ${SSH_ORIGINAL_COMMAND} >/dev/null 2>&1 </dev/null &",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss
 </blockquote>
+
 See - [Single Purpose Keys](https://en.wikibooks.org/wiki/OpenSSH/Cookbook/Authentication_Keys) for further information on this subject.
