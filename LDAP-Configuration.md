@@ -28,3 +28,19 @@ The **musemsg** account is used by both the slave and the master to implement th
 This command restricts the key in such a way that it can only be used to write to a directory on the target server. This user does not require elevated permissions. The master and slaves should create the messaging directories with write permission for this user.
 
 NOTE: This user can write to other directories if the server has not been properly secured by the judicious application of Linux file permissions.
+
+# LDAP
+
+In the development environment used to create MUSE, I used a file to define the users. One oddity was that the SSH Public Key had to be defined as a single line of text. Unlike the other accounts used on the system which used the more normal, block definition of the key:
+
+## Normal Key Definition Layout for LDAP sshPublicKey Item 
+>    createTimestamp: 20070502153936Z
+>    sshPublicKey: ssh-dss AAAAB3NzaC1kc3MAAACAX9dvq71+4mUE9bp9xV3J0BSowJiGWKX/4RFX
+ zjQ73W36vxvKBz1A9In59NiQyH4ocXkf+Gx51A2kKhe2Fw8JYY/QfiCjVVhFf6S0+FDSbAF5AwrRz
+ dQ8Vd0IC4r3AyYl2syJEr840n0X4WzCrZfdCgMHt7NEjyZBebotnOP7AsUAAAAVAID736/ivUc/lW
+>                                     -*-
+>     IoFdIpwYXB2GVy1QX5/bKwKXxGUchvrjlFeoXKDZRt00h6eWy35Khw9piyDNByml7pWyNX190k8LD
+ jRKyf0uCBZXS/Fe6zdy+JtBZG86vr7nJ4BJq+VJSw1t4k1x1J+h3/DpvHC dsa-key-20070508
+
+## Layout for Single Purpose Key Must be Single Line
+>    sshPublicKey: command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss AAAAB3NzaC1kc3MAAACBAOnhQfrlRAaRYs4BJvHogLdbQOF+v4BpQDoNYmveFsFG7Kf0hiyL2VLQq5X7SCedoCDEmRccsXnJ9IulZtcGLOf1RJEyn8oYjlghAT4es+m3DZHYNxXSBg9bp2Mmvi1Jge6OakEFJXCFWIRbmOFylt6QDNOlvgnws4EqLf7lKOHjAAAAFQCQGPePxm3Uai0DRBnJ5VeBbmQCGwAAAIEAx3JmlvE **etc.**
