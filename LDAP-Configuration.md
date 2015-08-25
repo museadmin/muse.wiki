@@ -47,9 +47,7 @@ In the development environment used to create MUSE, I used a file to define the 
     host: *
     creatorsName: cn=manager,dc=bradleyatkins,dc=com
     createTimestamp: 20070502153935Z
-    **sshPublicKey: command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss AAAAB3NzaC1kc3MAAACBAOnhQfrlRAaRYs4BJvHogLdbQOF+v4BpQDoNYmveFsFG7Kf0hiyL2VLQq5X7SCedoCDEmRccsXnJ9IulZtcGLOfaJAc9MuLm63npW/ez1SlgY+LCPn+yY4rGymJI/sT00T8Ejf6W9gimMZzvzg8yNnMAkZDEC2gRiG6c87P6cJ45WdT9Eo7/2wsfsRGUwZ+q9mX3E3SO3NVQM+5FmfxXl71Ez7VgcXsh0Mh/wOXdaciaH/d**
-    gidNumber: 500
-    modifiersName: cn=manager,dc=bradleyatkins,dc=com
-    modifyTimestamp: 20130415143849Z
+>    **sshPublicKey: command="cat >> ${SSH_ORIGINAL_COMMAND}",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty ssh-dss AAAAB3NzaC1kc3MAAACBAOnhQfrlRAaRYs4BJvHogLdbQOF+v4BpQDoNYmveFsFG7Kf0hiyL2VLQq5X7SCedoCDEmRccsXnJ9IulZtcGLOfaJAc9MuLm63npW/ez1SlgY+LCPn+yY4rGymJI/sT00T8Ejf6W9gimMZzvzg8yNnMAkZDEC2gRiG6c87P6cJ45WdT9Eo7/2wsfsRGUwZ+q9mX3E3SO3NVQM+5FmfxXl71Ez7VgcXsh0Mh/wOXdaciaH/d**
+<
 
 Note that the sshPublicKey shown above is severely truncated for brevity and security. The command and key are all one line with a single space between **ssh-dss** and the start of the key **AAAAB3Nza**.
