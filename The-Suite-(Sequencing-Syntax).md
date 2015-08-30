@@ -10,7 +10,7 @@ This is accomplished by the use of MUSE Suite files.
 
 
 
-[![You can see this in action here:](http://img.youtube.com/vi/1x5PdpjTA4c/0.jpg)](http://www.youtube.com/watch?v=1x5PdpjTA4c "MUSE Suite Sequencing Syntax")
+[![You can see this in action here:](https://github.com/museadmin/muse/blob/master/wiki/muse_sequencing.png)](http://www.youtube.com/watch?v=1x5PdpjTA4c "MUSE Suite Sequencing Syntax")
 
 ## Basic Syntax (Sequencing)
 
