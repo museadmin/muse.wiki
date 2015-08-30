@@ -4,9 +4,13 @@ MUSE implements a powerful and flexible method of sequencing the remote executio
 
 Yet it does so using a simple and intuitive syntax that requires only a shallow learning curve.
 
-As discussed in the earlier sections on the MUSE Plugin, it is the plugin that does the actual work. But the developer, have leveraged MUSE's RAD capabilities to quickly create plugins for a sequence of tasks they need to run, still needs to define the order they should be run in.
+As discussed in the earlier sections on the MUSE Plugin, it is the plugin that does the actual work. But the developer, having leveraged MUSE's RAD capabilities to quickly create plugins for a sequence of tasks they need to run, still needs to define the order they should be run in.
 
-It would be pointless for example, to write down all of the notes required to play a symphony, and then make no effort to define the sequence they should be played in!
+This is accomplished by the use of MUSE Suite files. 
+
+
+
+[![You can see this in action here:](http://img.youtube.com/vi/1x5PdpjTA4c/0.jpg)](http://www.youtube.com/watch?v=1x5PdpjTA4c "MUSE Suite Sequencing Syntax")
 
 ## Basic Syntax (Sequencing)
 
