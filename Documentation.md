@@ -17,7 +17,7 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 ###Suites
 [The Suite (Structure)](https://github.com/museadmin/muse/wiki/The-Suite-(Structure))
 
-[The Suite (Sequencing Syntax)](https://github.com/museadmin/muse/wiki/TheSuite-(Sequencing-Syntax))
+[The Suite (Sequencing Syntax)](https://github.com/museadmin/muse/wiki/The-Suite-(Sequencing-Syntax))
 
 ###MUSE Variable Handling
 [MUSE Variables (Introduction)](https://github.com/museadmin/muse/wiki/MUSE-Variables-–-Introduction)
