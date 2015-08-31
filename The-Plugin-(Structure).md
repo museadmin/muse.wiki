@@ -63,7 +63,7 @@ This field determines where the plugin will run. It accepts the following parame
     M_RUN_HOST	  M_RUN_HOST	        Runs on server pointed to by value of 
                                         runtime variable M_RUN_HOST _(More on _
                                         _runtime variables later)_
-Blank	 	Runs locally on master
+    Blank         Runs locally on master
  
 
 **NOTE:** MUSE references its master database to look up the information required to resolve the run targets as detailed above. The database is loaded with host data at run time from the flat file muse.hosts. This implies that the host data is maintained by the user and is best updated by a dedicated tool / script if the user's production estate is volatile.
