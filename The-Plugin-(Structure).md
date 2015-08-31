@@ -61,8 +61,7 @@ This field determines where the plugin will run. It accepts the following parame
     Host Group	  PRX	                Runs on all servers with hostgroup PRX
     OS	          Centos6.3	        Runs on all servers with target OS
     M_RUN_HOST	  M_RUN_HOST	        Runs on server pointed to by value of 
-                                        runtime variable M_RUN_HOST _(More on _
-                                        _runtime variables later)_
+                                        runtime variable M_RUN_HOST 
     Blank         Runs locally on master
  
 
