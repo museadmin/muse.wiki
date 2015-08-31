@@ -185,6 +185,8 @@ As it happens there are 6 CDX servers in this cluster, so the list was expanded 
     5 - m_hello_from_world_of_java
     6 - m_hello_from_world_of_java
  
+NOTE: When defining the run host as a Foreman Host Group, MUSE expands the list of servers into a background group with a WAIT statement. So all plugins are launched in parallel and MUSE waits for all of them to complete before moving onto to process any subsequent line.
+
 # Conclusion 
 
 That is all you really need to know, syntax wise, to master creating your own suites of any complexity you require.
