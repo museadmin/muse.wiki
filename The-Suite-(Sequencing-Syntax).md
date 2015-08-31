@@ -193,6 +193,4 @@ Consequently you need to remember to add a WAIT keyword to the line in the suite
 
 That is all you really need to know, syntax wise, to master creating your own suites of any complexity you require.
 
-You can do more with suites, like control the scope of runtime variables.
-
-More on that subject in the upcoming modules on MUSE variables.
+You can do a lot more with suites though to greatly extend their power, more on that in the upcoming modules on MUSE variables.
