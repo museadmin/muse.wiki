@@ -32,3 +32,4 @@ Features:
 * Stateful.
 * Secure.
 
+[![You can see this in action here:](https://github.com/museadmin/muse/blob/master/wiki/muse_suite_intro.png)](http://www.youtube.com/watch?v=1x5PdpjTA4c "MUSE Suite Sequencing Syntax")
