@@ -32,4 +32,3 @@ Features:
 * Stateful.
 * Secure.
 
-As well as providing an excellent source of material for the articles I will be writing here, it should pique your interest in automation as a subject if you are not already a devotee.
