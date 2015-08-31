@@ -54,13 +54,13 @@ In MUSE there are critical fields in the plugin header:
 **M_JOB_HOST** 
 This field determines where the plugin will run. It accepts the following parameters:
 
-    Target	  E.G.	                Result
-    Short Name    prx01o	        Runs on a single server
-    FQN	          prx01o.domain.com	Runs on a single server
-    IP Addr	  10.189.1.221	        Runs on a single server
-    Host Group	  PRX	                Runs on all servers with hostgroup PRX
-    OS	          Centos6.3	        Runs on all servers with target OS
-    M_RUN_HOST	  M_RUN_HOST	        Runs on server pointed to by value of 
+    Target        E.G.                  Result
+    Short Name    prx01o                Runs on a single server
+    FQN	          prx01o.domain.com     Runs on a single server
+    IP Addr	  10.189.1.221          Runs on a single server
+    Host Group    PRX                   Runs on all servers with hostgroup PRX
+    OS            Centos6.3             Runs on all servers with target OS
+    M_RUN_HOST    M_RUN_HOST            Runs on server pointed to by value of 
                                         runtime variable M_RUN_HOST 
     Blank         Runs locally on master
  
