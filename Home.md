@@ -12,7 +12,9 @@ Most of them seem to fail in at least one of these areas:
 
 Lately I have brought my experience to bear on developing an automation harness that embodies all of the features I have wanted to see implemented in a good command line automation harness.
 
-I call this harness **MUSE**, which stands for (**Managed Unix Shell Execution**).
+I call this harness **MUSE**, which stands for: 
+
+**Managed Unix Shell Execution**
 
 MUSE, although originally written as a proof of concept, is currently being pressed into service as an integration test harness. It tests a data warehousing solution for a multinational organisation. It currently sequences the running of some 2523 tests and tasks across a distributed cluster of servers, (Centos Linux). Provides centralised reporting and error trapping and is integrated with Jenkins to provide scheduled testing around the clock in an Agile development environment.
 
