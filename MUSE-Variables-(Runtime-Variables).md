@@ -131,8 +131,8 @@ Here, the suite called ms_arg_2 is defining two variables called **MSV1** and **
 
 So we can see that the plugin **m_arg_2a**  overrides the values set by the parent suite. This means that the scope for the vars is:
 
-    **m_arg_1a** Sees the values** MSV1="v1" MSV2="v2"** (As set by parent suite in **ms_arg_tests**)
-    **m_arg_2a** Sees the values **MSV1="vor1" MSV2="vor2"** (As overriden in the child suite **ms_arg_2** for the **plugin m_arg_2a**)
+    m_arg_1a Sees the values MSV1="v1" MSV2="v2" (As set by parent suite in ms_arg_tests)
+    m_arg_2a Sees the values MSV1="vor1" MSV2="vor2" (As overriden in the child suite ms_arg_2 for the plugin m_arg_2a)
 
 The plugin tests that these values are in scope like so:
 
