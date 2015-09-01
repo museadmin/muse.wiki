@@ -12,7 +12,7 @@ Most of them seem to fail in at least one of these areas:
 
 Lately I have brought my experience to bear on developing an automation harness that embodies all of the features I have wanted to see implemented in a good command line automation harness.
 
-I call this harness **MUSE**, an achronym which stands for: 
+I call this harness **MUSE**, an acronym which stands for: 
 
 **Managed Unix Shell Execution**
 
