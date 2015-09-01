@@ -55,73 +55,113 @@ Well we could clone the plugin and call it something like m_project_stop_service
 What would be much better would be to parameterise the JOB_HOST at the appropriate time in the run.
 
 As the sequencing of these tasks is determined by the suite, we need a mechanism to add these variables within the suite file.
-Runtime Variables
+
+## Runtime Variables
 
 MUSE supports the defining of runtime variables within the suite file itself. For example this is a suite that performs unit testing against the variable scope mechanism:
 
-[batkins@dev01o .muse_dev]$ cat ms_dev_args################################################################## Name         : ms_arg_tests## Author       : Bradley Atkins## Description  : Unit tests for MUSE variable scope control## Date         : 23/11/2014## Args         :## Status       : Reviewed [n]##                Tested   [n]##                Released [n]##############################################################
+    [batkins@dev01o .muse_dev]$ cat ms_dev_args
+    ################################################################
+    ## Name         : ms_arg_tests
+    ## Author       : Bradley Atkins
+    ## Description  : Unit tests for MUSE variable scope control
+    ## Date         : 23/11/2014
+    ## Args         :
+    ## Status       : Reviewed [n]
+    ##                Tested   [n]
+    ##                Released [n]
+    ##############################################################
 
-#======================================
-# Test special var M_RUN_HOST
-#======================================
-m_test_run_host_1(-v M_RUN_HOST="cds01o")
-m_test_run_host_2(-v rf="/opt/batkins/.muse_dev/ut/ut.run")
+    #======================================
+    # Test special var M_RUN_HOST
+    #======================================
+    m_test_run_host_1(-v M_RUN_HOST="cds01o")
+    m_test_run_host_2(-v rf="/opt/batkins/.muse_dev/ut/ut.run")
 
-#======================================
-# All children of top level suite inherit
-# all variables
-#======================================
-ms_arg_1(-v MSV1="v1" -v MSV2="v2")
+    #======================================
+    # All children of top level suite inherit
+    # all variables
+    #======================================
+    ms_arg_1(-v MSV1="v1" -v MSV2="v2")
 
-#======================================
-# Suite override is contained in scope
-#======================================
-ms_arg_2(-v MSV1="v1" -v MSV2="v2")
- Rules for Scope 
+    #======================================
+    # Suite override is contained in scope
+    #======================================
+    ms_arg_2(-v MSV1="v1" -v MSV2="v2")
 
-Keep in mind that when you define runtime variables in a suite, that variable is constrained in scope. e.g. If you define a variable for a plugin, then it will only be in scope for that single plugin. If you define a variable for a suite, then all members of that suite see that variable as in scope, unless overriden by one its members.
+# Rules for Scope 
+
+Keep in mind that when you define runtime variables in a suite, that variable is constrained in scope. 
+
+e.g. 
+
+If you define a variable for a plugin, then it will only be in scope for that single plugin. If you define a variable for a suite, then all members of that suite see that variable as in scope, unless overriden internally by one its members.
 
 When defining run time variables, always quote their values.
-Embedding
+
+## Embedding
 
 Variables can be defined by embedding their definition in the component referrence like so:
 
-ms_arg_2(-v MSV1="v1" -v MSV2="v2")
+    ms_arg_2(-v MSV1="v1" -v MSV2="v2")
 
- Here, the suite called ms_arg_2 is defining two variables called MSV1 and MSV2 and is setting their values. These two variables are in scope for all components contained within the suite. However, this particular unit test confirms that a plugin within the suite can successfully override them.
+Here, the suite called ms_arg_2 is defining two variables called **MSV1** and **MSV2** and is setting their values. These two variables are in scope for all components contained within the suite. However, this particular unit test confirms that a plugin within the suite can successfully override them.
 
-[batkins@dev01o .muse_dev]$ muse -cat ms_arg_2################################################################## Name         : ms_arg_2## Author       : Bradley Atkins## Description  : Test inheritance and scope of variables## Date         : 17/12/2014## Args         :## Status       : Reviewed [n]##                Tested   [n]##                Released [n]##############################################################
+    [batkins@dev01o .muse_dev]$ muse -cat ms_arg_2
+    ################################################################
+    ## Name         : ms_arg_2
+    ## Author       : Bradley Atkins
+    ## Description  : Test inheritance and scope of variables
+    ## Date         : 17/12/2014
+    ## Args         :
+    ## Status       : Reviewed [n]
+    ##                Tested   [n]
+    ##                Released [n]
+    ##############################################################
 
-#======================================
-# Child inherits from parent suite
-#======================================
-m_arg_1a
+    #======================================
+    # Child inherits from parent suite
+    #======================================
+    m_arg_1a
 
-#======================================
-# Child overrides parent var
-#======================================
-m_arg_2a(-v MSV1="vor1" -v MSV2="vor2")
+    #======================================
+    # Child overrides parent var
+    #======================================
+    m_arg_2a(-v MSV1="vor1" -v MSV2="vor2")
 
-So we can see that the plugin m_arg_2a  overrides the values set by the parent suite. This means that the scope for the vars is:
+So we can see that the plugin **m_arg_2a**  overrides the values set by the parent suite. This means that the scope for the vars is:
 
-    m_arg_1a Sees the values MSV1="v1" MSV2="v2" (As set by parent suite in ms_arg_tests)
-    m_arg_2a Sees the values MSV1="vor1" MSV2="vor2" (As overriden in the child suite ms_arg_2 for the plugin m_arg_2a)
+    **m_arg_1a** Sees the values** MSV1="v1" MSV2="v2"** (As set by parent suite in **ms_arg_tests**)
+    **m_arg_2a** Sees the values **MSV1="vor1" MSV2="vor2"** (As overriden in the child suite **ms_arg_2** for the **plugin m_arg_2a**)
 
 The plugin tests that these values are in scope like so:
 
- [batkins@dev01o .muse_dev]$ muse -cat m_arg_2a#! /bin/bash################################################################## Name         : m_arg_2a## Author       : Bradley Atkins## Description  : Confirm two vars are overrriden by plugin##                suite## Date         : 17/12/2014## Args         :## Status       : Reviewed [n]##                Tested   [n]##                Released [n]#### M_JOB_HOST## M_GREP_PATTERN "^[[:alnum:]]+: |^/.*: |error|info|warning"################################################################SCRIPT_NAME=m_arg_2a
+    [batkins@dev01o .muse_dev]$ muse -cat m_arg_2a
+    #! /bin/bash
+    ################################################################
+    ## Name         : m_arg_2a
+    ## Author       : Bradley Atkins
+    ## Description  : Confirm two vars are overrriden by plugin
+    ##                suite
+    ## Date         : 17/12/2014
+    ## Args         :
+    ## Status       : Reviewed [n]
+    ##                Tested   [n]
+    ##                Released [n]
+    ##
+    ## M_JOB_HOST
+    ## M_GREP_PATTERN "^[[:alnum:]]+: |^/.*: |error|info|warning"
+    ################################################################
+    SCRIPT_NAME=m_arg_2a
+
+    echo "MSV1 = ${MSV1}"
+    echo "MSV2 = ${MSV2}"
+
+    [[ ${MSV1} == "vor1" ]] || m_fail 1 "MSV1 Failed validation (${SCRIPT_NAME})"
+    [[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
 
  
-
-echo "MSV1 = ${MSV1}"
-echo "MSV2 = ${MSV2}"
-
-[[ ${MSV1} == "vor1" ]] || m_fail 1 "MSV1 Failed validation (${SCRIPT_NAME})"
-[[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
-
- 
-
- You can see that the plugin tests that the overriden values are set for it and throws a non fatal fail if they are not. 
+You can see that the plugin tests that the overriden values are set for it and throws a non fatal fail if they are not. 
 
 These values are initially parsed by the master when it is validating the command line and are recorded in the master database. If the validation succeeds, then the tables concerned are exported to the slaves and they reference them when preparing a plugin for execution.
 
@@ -133,45 +173,43 @@ When preparing a plugin for execution the slaves:
     Source any project level libraries in scope
     Export any runtime variables 
 
- When prepared for execution, the plugin looks like this:
+When prepared for execution, the plugin looks like this:
 
-[batkins@dev01o .muse_dev]$ cat /var/tmp/muse/run/slave/demo/150111145026/m_exec/plugin_bin/24_m_arg_2a
+    [batkins@dev01o .muse_dev]$ cat /var/tmp/muse/run/slave/demo/150111145026/m_exec/plugin_bin/24_m_arg_2a
+    #! /bin/bash
+    export M_MUSE_MAP="/var/tmp/muse/m_system/m_slave_map"
+    export M_EXEC_FAILURE="/usr/local/bin/muse_root/common/bin/m_exec_failure"
+    export M_LOG="/var/log/muse/slave.log"
+    export PLUGIN_CTL="/var/tmp/muse/run/slave/demo/150111145026/m_exec/plugin_ctl/24_$(basename /usr/local/bin/muse_root/test/m_arg_2a).ctl"
+    export MSV1="v1"
+    export MSV2="v2"
+    export MSV1="vor1"
+    export MSV2="vor2"
+    set -e
+    source "/usr/local/bin/muse_root/lib/plugin.funcs"
+    source "/usr/local/bin/muse_root/common/lib/print.funcs"
+    source "/usr/local/bin/muse_root/lib/constants.dat"
+    source "/usr/local/bin/muse_root/lib/common.funcs"
+    source "/usr/local/bin/muse_root/utils/muse_mapper.funcs"
+    set +e
+    source "/usr/local/bin/muse_root/projects/evaluation/environment/evaluation.env"
+    source "/usr/local/bin/muse_root/projects/evaluation/lib/evaluation.funcs"
 
+    echo "running" > "${PLUGIN_CTL}"
+    SCRIPT_NAME=m_arg_2a
+    echo "MSV1 = ${MSV1}"
+    echo "MSV2 = ${MSV2}"
+    [[ ${MSV1} == "vor1" ]] || m_fail 2 "MSV1 Failed validation (${SCRIPT_NAME})"
+    [[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
+    echo "finished" > "${PLUGIN_CTL}"
 
-#! /bin/bash
-export M_MUSE_MAP="/var/tmp/muse/m_system/m_slave_map"
-export M_EXEC_FAILURE="/usr/local/bin/muse_root/common/bin/m_exec_failure"
-export M_LOG="/var/log/muse/slave.log"
-export PLUGIN_CTL="/var/tmp/muse/run/slave/demo/150111145026/m_exec/plugin_ctl/24_$(basename /usr/local/bin/muse_root/test/m_arg_2a).ctl"
-export MSV1="v1"
-export MSV2="v2"
-export MSV1="vor1"
-export MSV2="vor2"
-set -e
-source "/usr/local/bin/muse_root/lib/plugin.funcs"
-source "/usr/local/bin/muse_root/common/lib/print.funcs"
-source "/usr/local/bin/muse_root/lib/constants.dat"
-source "/usr/local/bin/muse_root/lib/common.funcs"
-source "/usr/local/bin/muse_root/utils/muse_mapper.funcs"
-set +e
-source "/usr/local/bin/muse_root/projects/evaluation/environment/evaluation.env"
-source "/usr/local/bin/muse_root/projects/evaluation/lib/evaluation.funcs"
+If you look at the export statements, you will see that first the suite level values for the variables are exported, then the overriden values. Therefore, the plugin sees the correct values and passes the test.
 
-
-echo "running" > "${PLUGIN_CTL}"
-SCRIPT_NAME=m_arg_2a
-echo "MSV1 = ${MSV1}"
-echo "MSV2 = ${MSV2}"
-[[ ${MSV1} == "vor1" ]] || m_fail 2 "MSV1 Failed validation (${SCRIPT_NAME})"
-[[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
-echo "finished" > "${PLUGIN_CTL}"
-
- If you look at the export statements highlighted in red, you will see that first the suite level values for the variables are exported, then the overriden values. Therefor, the plugin sees the correct values and passes the test.
-Special Cases
+## Special Cases
 
 There are three special cases to consider when declaring runtime variables:
 
-    M_RUN_HOST is a reserved variable name used for parameterising the JOB_HOST as described above.
+*** M_RUN_HOST** is a reserved variable name used for parameterising the JOB_HOST as described above.
      rf is also reserved for pointing to runfiles. More on them below.
     rh is reserved for point to a run hosts file. (See user variables section).
 
