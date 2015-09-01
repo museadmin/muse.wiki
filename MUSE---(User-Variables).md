@@ -8,9 +8,9 @@
 
 A typical use case for **MUD** variables would be setting run time parameters for the suite under execution.
 
-    1. If for example, a suite is testing an application that processes the daily business of an online trading system, **MUD** variables could be used to allow the end users the ability to set the start and end dates for the test cycle. In this fashion, the QA engineers could control if one day of business is tested, or perhaps 5 days or a month.
+1. If for example, a suite is testing an application that processes the daily business of an online trading system, **MUD** variables could be used to allow the end users the ability to set the start and end dates for the test cycle. In this fashion, the QA engineers could control if one day of business is tested, or perhaps 5 days or a month.
 
-    2. Another example could be that Operations Engineers are using a suite to upgrade a web server in the production estate. **MUD** variables could be used to define the hostnames of the servers under upgrade.
+2. Another example could be that Operations Engineers are using a suite to upgrade a web server in the production estate. **MUD** variables could be used to define the hostnames of the servers under upgrade.
 
 So MUD variables are used to control the runtime parameters of the suite but should not alter the logic of the suite under execution.
 
