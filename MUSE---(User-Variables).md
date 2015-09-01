@@ -38,28 +38,20 @@ Of course, although the users can define as many variables as they wish in **MUD
 
 ### File Location
 
-Defined in environment file user.env
-
-[batkins@dev01o .muse_dev]$ muse -grep muse_run_environment
-=====================================================
-Pattern matches (muse_run_environment) in user.env
-/usr/local/bin/muse_root/user/user.env
-=====================================================
-U_RUN_ENVIRONMENT="${HOME}/muse_user_run_environment"
+Absolute Path passed on command line
 
 Constraints
 
-    Variable names must begin U_
-    All values should be double quoted - U_VAR_NAME="Value"
+    Each variable should occupy its own line
+    All values should be double quoted - VAR_NAME="Value"
     Any line containing a comment is ignored
-    Filename must be passed as a runtime variable using reserved variable name "uv"
-    File must be located in the user runtime directory.
+    Filename must be passed as a runtime variable using reserved variable name "rf"
 
 Usage
 
-muse 'ms_suite_name(-v uv="filename")'
+muse 'ms_suite_name(-v rf="filename")'
 
-Passing the name of the file as a runtime variable to MUSE, allows for the use of multiple run files in the user run environment  directory. So in the example below, three files could be defined with different date ranges named like so:
+Passing the name of the file as a runtime variable to MUSE, allows for the use of multiple run files. So in the example below, three files could be defined with different date ranges named like so:
 
     day
     week
@@ -67,26 +59,19 @@ Passing the name of the file as a runtime variable to MUSE, allows for the use o
 
 Example User File
 
-U_TEST_START_DATE="16/02/2015"
+TEST_START_DATE="16/02/2015"
 
-U_TEST_END_DATE="20/02/2015"
+TEST_END_DATE="20/02/2015"
 
-U_CURRENCY="EURO"
+CURRENCY="EURO"
 
  
-Run Host Files
- File location
+# Run Host Files
+## File location
 
-Defined in environment file user.env
+Absolute Path passed on command line
 
-[batkins@dev01o .muse_dev]$ muse -grep muse_run_environment
-=====================================================
-Pattern matches (muse_run_environment) in user.env
-/usr/local/bin/muse_root/user/user.env
-=====================================================
-U_RUN_ENVIRONMENT="${HOME}/muse_user_run_environment"
- 
-Constraints
+## Constraints
 
     Can only contain variables called M_RUN_HOST.
     Values must be double quoted.
@@ -94,80 +79,80 @@ Constraints
     File must be located in the user runtime directory.
 
  
-Usage
+## Usage
 
-Sequential sequencing:
+### Sequential sequencing:
 
-On the command line - muse 'ms_suite_name(-v rh="file")'
+On the command line - **muse 'ms_suite_name(-v rh="file")'**
 
-or within a suite - ms_suite_name(-v rh="file")
+or within a suite - **ms_suite_name(-v rh="file")**
 
 For each line in the run host file a new instance of the suite ms_suite_name is created. MUSE compiles the user defined suites into virtual suites and uses them to sequence the execution run.
 
-(See the section Runtime Variables for guidance on how and why all members of each suite inherit the respective values for M_RUN_HOST.)
+(See the section Runtime Variables for guidance on how and why all members of each suite inherit the respective values for **M_RUN_HOST**.)
 
 e.g.
 
 Run host file contains the lines:
 
-M_RUN_HOST="server1"
+    M_RUN_HOST="server1"
 
-M_RUN_HOST="server2"
+    M_RUN_HOST="server2"
 
-M_RUN_HOST="server3"
-
- 
-
-MUSE writes the command line to a virtual suite called ms_cmd_line and recompiles the suite like so:
-
-muse 'ms_suite_name(-v M_RUN_HOST="server1")
-
-muse 'ms_suite_name(-v M_RUN_HOST="server2")
-
-muse 'ms_suite_name(-v M_RUN_HOST="server3")
-
-So if ms_suite_name was a suite that upgraded servers, it would upgrade the three servers defined in the run host file as three consecutive jobs. This is because the command line instructed MUSE to run the suite as a foreground job.
-
-See - The Suite (Sequencing Syntax) for guidance on the usage of the reserved variable M_RUN_HOST.
+    M_RUN_HOST="server3"
 
  
 
-Parallel Sequencing:
+MUSE writes the command line to a virtual suite called **ms_cmd_line** and recompiles the suite like so:
 
-On the command line - muse 'ms_suite_name(-v rh="file") BG' or muse 'ms_suite_name(-v rh="file") BG WAIT'
+    muse 'ms_suite_name(-v M_RUN_HOST="server1")
 
-or within a suite - ms_suite_name(-v rh="file") BG 
+    muse 'ms_suite_name(-v M_RUN_HOST="server2")
 
-MUSE recompiles the suite as an explicit background suite like so:
+    muse 'ms_suite_name(-v M_RUN_HOST="server3")
 
-muse 'ms_suite_name(-v M_RUN_HOST="server1") muse ms_suite_name(-v M_RUN_HOST="server2") muse ms_suite_name(-v M_RUN_HOST="server3") BG
+So if **ms_suite_name** was a suite that upgraded servers, it would upgrade the three servers defined in the run host file as three consecutive jobs. This is because the command line instructed **MUSE** to run the suite as a foreground job.
+
+See - The Suite (Sequencing Syntax) for guidance on the usage of the reserved variable **M_RUN_HOST**.
+
+ 
+
+### Parallel Sequencing:
+
+On the command line -** muse 'ms_suite_name(-v rh="file") BG**' or **muse 'ms_suite_name(-v rh="file") BG WAIT**'
+
+or within a suite - **ms_suite_name(-v rh="file") BG** 
+
+**MUSE** recompiles the suite as an explicit background suite like so:
+
+**muse 'ms_suite_name(-v M_RUN_HOST="server1") muse ms_suite_name(-v M_RUN_HOST="server2") muse ms_suite_name(-v M_RUN_HOST="server3") BG**
 
 or
 
-muse 'ms_suite_name(-v M_RUN_HOST="server1") muse ms_suite_name(-v M_RUN_HOST="server2") muse ms_suite_name(-v M_RUN_HOST="server3") BG WAIT
+**muse 'ms_suite_name(-v M_RUN_HOST="server1") muse ms_suite_name(-v M_RUN_HOST="server2") muse ms_suite_name(-v M_RUN_HOST="server3") BG WAIT**
 
 So the suite is now run as three parallel suites, each upgrading a different server.
 
-Again, refer to The Suite (Sequencing Syntax) if you don't understand the significance of the BG and WAIT keywords.
+Again, refer to The Suite (Sequencing Syntax) if you don't understand the significance of the **BG** and **WAIT** keywords.
 
 NOTE:
 
-The fact that the run host file contains three entries means that the suite will always run three times, even if the suite does not make any use of the M_RUN_HOST variable.
+The fact that the run host file contains three entries means that the suite will always run three times, even if the suite does not make any use of the **M_RUN_HOST** variable.
 
-It is the responsibility of the developer to ensure that the plugins have their M_JOB_HOST parameter set to this variable prior to delivery to the end user.
+It is the responsibility of the developer to ensure that the plugins have their **M_JOB_HOST** parameter set to this variable prior to delivery to the end user.
 
  
 
- NOTE:
+### NOTE:
 
 For both run host files and user defined variable files, the reference can be embedded in amongst other runtime variables in any order.
 
 e.g.
 
-muse 'ms_suite_name(-v BAR="foo" -v rh="file" -v FOO="bar")
+    muse 'ms_suite_name(-v BAR="foo" -v rh="file" -v FOO="bar")
 
 or
 
-muse 'ms_suite_name(-v BAR="foo" -v FOO="bar" -v uv="file")
+    muse 'ms_suite_name(-v BAR="foo" -v FOO="bar" -v uv="file")
 
  
