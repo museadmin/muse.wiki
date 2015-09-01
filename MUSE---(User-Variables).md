@@ -59,12 +59,11 @@ Passing the name of the file as a runtime variable to MUSE, allows for the use o
 
 Example User File
 
-TEST_START_DATE="16/02/2015"
+    TEST_START_DATE="16/02/2015"
 
-TEST_END_DATE="20/02/2015"
+    TEST_END_DATE="20/02/2015"
 
-CURRENCY="EURO"
-
+    CURRENCY="EURO"
  
 # Run Host Files
 ## File location
