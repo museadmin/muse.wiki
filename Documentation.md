@@ -21,6 +21,7 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 
 ###MUSE Variable Handling
 [MUSE Variables (Introduction-and-Scope)](https://github.com/museadmin/muse/wiki/MUSE-Variables-(Introduction-and-Scope))
+[MUSE Variables (Runtime Variables)](https://github.com/museadmin/muse/wiki/MUSE-Variables-(Introduction-and-Scope))
 
 ###Low Level Components
 
