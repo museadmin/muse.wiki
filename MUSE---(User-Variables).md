@@ -30,9 +30,9 @@ Of course, although the users can define as many variables as they wish in **MUD
  
 # Variations
 
-* User Defined Variables - Used to set general parameters for the suite under execution as mention in example 1 above.
+* **User Defined Variables** - Used to set general parameters for the suite under execution as mention in example 1 above.
 
-* Run Hosts File - Used to parameterise slave hostnames as mentioned in example 2 above.
+* **Run Hosts File** - Used to parameterise slave hostnames as mentioned in example 2 above.
 
 ## User Defined Variables
 
@@ -40,14 +40,14 @@ Of course, although the users can define as many variables as they wish in **MUD
 
 Absolute Path passed on command line
 
-Constraints
+### Constraints
 
     Each variable should occupy its own line
     All values should be double quoted - VAR_NAME="Value"
     Any line containing a comment is ignored
     Filename must be passed as a runtime variable using reserved variable name "rf"
 
-Usage
+### Usage
 
 muse 'ms_suite_name(-v rf="filename")'
 
