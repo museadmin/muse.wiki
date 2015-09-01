@@ -181,10 +181,12 @@ When prepared for execution, the plugin looks like this:
     export M_EXEC_FAILURE="/usr/local/bin/muse_root/common/bin/m_exec_failure"
     export M_LOG="/var/log/muse/slave.log"
     export PLUGIN_CTL="/var/tmp/muse/run/slave/demo/150111145026/m_exec/plugin_ctl/24_$(basename /usr/local/bin/muse_root/test/m_arg_2a).ctl"
+
     export MSV1="v1"
     export MSV2="v2"
     export MSV1="vor1"
     export MSV2="vor2"
+    
     set -e
     source "/usr/local/bin/muse_root/lib/plugin.funcs"
     source "/usr/local/bin/muse_root/common/lib/print.funcs"
@@ -203,7 +205,7 @@ When prepared for execution, the plugin looks like this:
     [[ ${MSV2} == "vor2" ]] || m_fail 1 "MSV2 Failed validation (${SCRIPT_NAME})"
     echo "finished" > "${PLUGIN_CTL}"
 
-If you look at the export statements, you will see that first the suite level values for the variables are exported, then the overriden values. Therefore, the plugin sees the correct values and passes the test.
+If you look at the variable export statements, you will see that first the suite level values for the variables are exported, then the overriden values. Therefore, the plugin sees the correct values and passes the test.
 
 # Special Cases
 
