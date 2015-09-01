@@ -211,7 +211,7 @@ If you look at the variable export statements, you will see that first the suite
 
 There are three special cases to consider when declaring runtime variables:
 
-* ** M_RUN_HOST** is a reserved variable name used for parameterising the JOB_HOST as described above.
+* **M_RUN_HOST** is a reserved variable name used for parameterising the **JOB_HOST** as described above.
 * **rf** is also reserved for pointing to runfiles. More on them below.
 * **rh** is reserved for point to a run hosts file. (See user variables section).
 
