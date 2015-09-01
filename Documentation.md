@@ -24,6 +24,8 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 
 [MUSE Variables (Runtime Variables)](https://github.com/museadmin/muse/wiki/MUSE-Variables-%28Runtime-Variables%29)
 
+[MUSE (User Defined Variables)](https://github.com/museadmin/muse/wiki/MUSE---%28User-Defined-Variables%29)
+
 ###Low Level Components
 
 ##Conventions
