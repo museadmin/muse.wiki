@@ -50,9 +50,9 @@ So we have a plugin that works but it shuts down the service on all CDX servers 
 
 So how do we get MUSE to shut down just the service under upgrade?
 
-Well we could clone the plugin and call it something like m_project_stop_service_01 through to _06 and then set the JOB_HOST to point to each one. But this would create a plethora of plugins all related to the same task. We would also need six suites to contain the plugins, one each to sequence the upgrade for each server.
+Well we could clone the plugin and call it something like **m_project_stop_service_01** through to **_06** and then set the **JOB_HOST** to point to each one. But this would create a plethora of plugins all related to the same task. We would also need six suites to contain the plugins, one each to sequence the upgrade for each server.
 
-What would be much better would be to parameterise the JOB_HOST at the appropriate time in the run.
+What would be much better would be to parameterise the **JOB_HOST** at the appropriate time in the run.
 
 As the sequencing of these tasks is determined by the suite, we need a mechanism to add these variables within the suite file.
 
