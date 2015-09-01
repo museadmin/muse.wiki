@@ -205,37 +205,41 @@ When prepared for execution, the plugin looks like this:
 
 If you look at the export statements, you will see that first the suite level values for the variables are exported, then the overriden values. Therefore, the plugin sees the correct values and passes the test.
 
-## Special Cases
+# Special Cases
 
 There are three special cases to consider when declaring runtime variables:
 
-*** M_RUN_HOST** is a reserved variable name used for parameterising the JOB_HOST as described above.
-     rf is also reserved for pointing to runfiles. More on them below.
-    rh is reserved for point to a run hosts file. (See user variables section).
+* ** M_RUN_HOST** is a reserved variable name used for parameterising the JOB_HOST as described above.
+* **rf** is also reserved for pointing to runfiles. More on them below.
+* **rh** is reserved for point to a run hosts file. (See user variables section).
 
-Usage for the first two reserved variable names is shown above in the unit test suite, ms_arg_test.
-M_RUN_HOST
+Usage for the first two reserved variable names is shown above in the unit test suite, **ms_arg_test**.
 
-When initially parsing the command line, MUSE expands each suite file and analyses where each is going to be run. If it finds that a plugin has its JOB_HOST set to M_RUN_HOST it sets that as the host in its internal database. The reason being that at this point it has not yet analysed the scope of the runtime variables. It is only after it is aware of the scope of each runtime variable that it can then update the database with the actual host.
+## M_RUN_HOST
 
-So for this reason, M_RUN_HOST is reserved as a special name.
+When initially parsing the command line, **MUSE** expands each suite file and analyses where each is going to be run. If it finds that a plugin has its **JOB_HOST** set to **M_RUN_HOST** it sets that as the host in its internal database. The reason being that at this point it has not yet analysed the scope of the runtime variables. It is only after it is aware of the scope of each runtime variable that it can then update the database with the actual host.
 
-Keep in mind that M_RUN_HOST, when defined at suite level, is in scope for all of its members.
-rf (Run files)
+So for this reason, **M_RUN_HOST** is reserved as a special name.
 
-A runtime variable called rf is expected to be set to a runfile. Runfiles are used when you have so many runtime variables that it would be clumsy to embed them all in the objects declaration, (although you could do so if you wished).
+Keep in mind that **M_RUN_HOST**, when defined at suite level, is in scope for all of its members.
+
+## rf (Run files)
+
+A runtime variable called **rf** is expected to point to a runfile. Runfiles are used when you have so many runtime variables that it would be clumsy to embed them all in the object's declaration, (although you could do so if you wished).
 
 Runfiles contain declarations in this form:
 
-VariableName="Value"
+    VariableName="Value"
 
-One entry per line. In this way you can add hundreds of variables if needed and they will be restrained in scope in the same way as described above.
+One entry per line. 
 
-NOTE:
+In this way you can add hundreds of variables if needed and they will be restrained in scope in the same way as described above.
 
-There is a potential for a security loophole here. If you set the runfile variable to point to a file outside of MUSE's repository, e.g. /tmp or the user's home directory then you are allowing the users to define the value of the enclosed variables. Effectively turning them into a hybrid variable type that is part runtime and part user variable. 
+### NOTE:
 
-This is not good practice and should be unnecessary. See MUSE Variables (Introduction and Scope) for a discussion on user variables.
+There is a potential for a security loophole here. If you set the runfile variable to point to a file outside of MUSE's repository, e.g. **/tmp** or the user's home directory then you are allowing the users to define the value of the enclosed variables. Effectively turning them into a hybrid variable type that is part runtime and part user variable. 
+
+This is not good practice and should be unnecessary. See **MUSE Variables (Introduction and Scope)** for a discussion on user variables.
 
  
  
