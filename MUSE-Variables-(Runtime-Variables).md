@@ -46,7 +46,7 @@ We begin by creating a plugin to stop the service:
 
     echo "Service stopped"
 
-So we have a plugin that works but it shuts down the service on all CDX servers within the cluster in parallel because its JOB_HOST is set to the CDX hostgroup. This is not what we want in this instance, because we want to upgrade each of our servers consecutively, thereby maintaining the service.
+So we have a plugin that works but it shuts down the service on all CDX servers within the cluster in parallel because its JOB_HOST is set to the CDX hostgroup. [See The Plugin - (Structure) ](https://github.com/museadmin/muse/wiki/The-Plugin-%28Structure%29) This is not what we want in this instance, because we want to upgrade each of our servers consecutively, thereby maintaining the service.
 
 So how do we get MUSE to shut down just the service under upgrade?
 
