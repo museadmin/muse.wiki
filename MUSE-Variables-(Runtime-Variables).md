@@ -62,7 +62,7 @@ MUSE supports the defining of runtime variables within the suite file itself. Fo
 
     [batkins@dev01o .muse_dev]$ cat ms_dev_args
     ################################################################
-    ## Name         : ms_arg_tests
+    ## Name         : ms_dev_args
     ## Author       : Bradley Atkins
     ## Description  : Unit tests for MUSE variable scope control
     ## Date         : 23/11/2014
@@ -215,7 +215,7 @@ There are three special cases to consider when declaring runtime variables:
 * **rf** is also reserved for pointing to runfiles. More on them below.
 * **rh** is reserved for point to a run hosts file. (See user variables section).
 
-Usage for the first two reserved variable names is shown above in the unit test suite, **ms_arg_test**.
+Usage for the first two reserved variable names is shown above in the unit test suite, **ms_dev_args**.
 
 ## M_RUN_HOST
 
