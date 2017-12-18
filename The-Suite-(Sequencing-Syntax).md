@@ -6,7 +6,7 @@ Yet it does so using a simple and intuitive syntax that requires only a shallow 
 
 As discussed in the earlier sections on the MUSE Plugin, it is the plugin that does the actual work. But the developer, having leveraged MUSE's RAD capabilities to quickly create plugins for a sequence of tasks they need to run, still needs to define the order they should be run in.
 
-This is accomplished by the use of MUSE Suite files. 
+This is accomplished by the use of MUSE Suite files, as demonstrated in this video: 
 
 
 
