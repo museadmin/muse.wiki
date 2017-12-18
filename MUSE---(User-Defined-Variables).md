@@ -118,7 +118,7 @@ See - The Suite (Sequencing Syntax) for guidance on the usage of the reserved va
 
 ### Parallel Sequencing:
 
-On the command line -** muse 'ms_suite_name(-v rh="file") BG**' or **muse 'ms_suite_name(-v rh="file") BG WAIT**'
+On the command line - **muse 'ms_suite_name(-v rh="file") BG**' or **muse 'ms_suite_name(-v rh="file") BG WAIT**'
 
 or within a suite - **ms_suite_name(-v rh="file") BG** 
 
