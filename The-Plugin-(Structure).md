@@ -10,7 +10,7 @@ The plugin can implement a single line of code, or a complex script that referen
  
 Plugin Dependencies
 * Must be executable and readable
-* Muse contain a valid MUSE plugin header
+* Must contain a valid MUSE plugin header
 * Must exist on slave and master servers
 * Name must begin with m_
  
