@@ -40,7 +40,7 @@ As so many options are available with MUSE, with more to come, a mnemonic orient
 
 The next generation of MUSE implements a more formal grouping of these options. The options most generally found useful when developing new plugins and suites are shown in use in the various sections below. The tools are particularly helpful when trying to find things. With 1498 plugins available at the time of writing, as well as numerous suites and libraries, it is vital to be able to access the MUSE components quickly and reliably.
 
-##Typical Usages
+## Typical Usages
 
 ### Search for a plugin %LIKE a pattern
 
