@@ -10,7 +10,7 @@ While the MUSE Plugin is the workhorse that performs all tasks, the MUSE Suite i
 
 MUSE achieves this using a simple and intuitive syntax.
 
-##Suite Dependencies
+## Suite Dependencies
 * Name must begin ms_
 * Must be readable but is not required to be executable
 * Must contain a valid header
@@ -22,7 +22,7 @@ Unlike the Plugin, the Suite is not an executable file. The suite is just a cont
 
 Consequently the header is much simpler. 
 
-##The Header
+## The Header
 
     [mailcontrol@dev01o .muse_dev]$ muse -cat ms_demo_hello
     ##############################################################
