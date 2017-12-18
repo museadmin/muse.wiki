@@ -2,7 +2,7 @@
 
 Here I have added articles to help you get to grips with how MUSE works. The articles are designed to feed into each other and follow a logical progression from an introduction to the MUSE components, (Suites and Plugins) through to more advanced usage and video tutorials showing MUSE in action.
 
-##User Guide 
+## User Guide 
 [CMD Line Options](https://github.com/museadmin/muse/wiki/MUSE---Command-Line-Options)
 
 ##Developer Guide
