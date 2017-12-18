@@ -125,7 +125,7 @@ Shortcut	Result
  
 **Example Plugin**
 
-Here is an example plugin that sets the target server's environment in Foreman to that required for an upgrade. Note the explicite calls to m_fail with an error code of 2, (Fatal Error). As failing to set the host's environment correctly prior to upgrade is a fatal error, we would want MUSE to exit rather than carry on executing the next plugins in the suite. Notice also that the call to m_fail references the plugin using the SCRIPT_NAME variable.
+Here is an example plugin that sets the target server's environment in Foreman to that required for an upgrade. Note the explicite calls to m_fail with an error code of 2, (Fatal Error). _As failing to set the host's environment correctly prior to upgrade is a fatal error, we would want MUSE to exit rather than carry on executing the next plugins in the suite_. Notice also that the call to m_fail references the plugin using the SCRIPT_NAME variable.
 
 The plugin also references several user defined run time variables, more on these in the section on variable handling and scope.
  
