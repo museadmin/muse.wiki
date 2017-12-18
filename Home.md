@@ -34,4 +34,6 @@ Features:
 * Stateful.
 * Secure.
 
+To see a demonstration of the power of MUSE in action, follow the linked image below to Youtube:
+
 [![You can see this in action here:](https://github.com/museadmin/muse/blob/master/wiki/muse_suite_intro.png)](http://www.youtube.com/watch?v=8PsOiVUlt60 "Introduction to MUSE")
