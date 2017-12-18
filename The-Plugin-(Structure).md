@@ -107,9 +107,9 @@ There are a number of repetitive activities in creating plugins and functions th
 Shortcut	Result
 
     \s    Drop in a plugin header
-    \h	  Drop in a function or suite header
-    \c	  Drop in a comment block
-    \d	  Drop in a development document template
+    \h    Drop in a function or suite header
+    \c    Drop in a comment block
+    \d    Drop in a development document template
  
 
 **VI Insert Mode Abbreviations**
@@ -117,10 +117,10 @@ Shortcut	Result
 Shortcut	Result
 
     $e    Add an error trap in a function and call m_fail e.g. || m_fail 2 "Error: (${FUNCNAME})"
-    $s	  Add an error trap to a plugin and call m_fail e.g. || m_fail 2 "Error: (${SCRIPT_NAME})"
-    $p	  Iterate through exit codes for piped commands and call m_fail if any non zero
-    $m	  Print an evidence marker to include sections of command output in summary evidence report on master
-    $n	  Print an exclusion marker to exclude output from post processing of reports for errors. 
+    $s    Add an error trap to a plugin and call m_fail e.g. || m_fail 2 "Error: (${SCRIPT_NAME})"
+    $p    Iterate through exit codes for piped commands and call m_fail if any non zero
+    $m    Print an evidence marker to include sections of command output in summary evidence report on master
+    $n    Print an exclusion marker to exclude output from post processing of reports for errors. 
               e.g. To remove known false positives
  
 **Example Plugin**
