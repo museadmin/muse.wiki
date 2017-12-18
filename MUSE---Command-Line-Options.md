@@ -61,7 +61,7 @@ The next generation of MUSE implements a more formal grouping of these options. 
 
 ### Search for a Suite %LIKE Pattern
 
-    [brad@cdx01o .muse_dev]$ muse -ls
+    [brad@cdx01o .muse_dev]$ muse -ls %clear
     ===========================================================================
     Common suites available
     ===========================================================================
