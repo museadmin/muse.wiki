@@ -111,7 +111,9 @@ Shortcut	Result
  
 
 **VI Insert Mode Abbreviations**
+
 Shortcut	Result
+
     $e	        Add an error trap in a function and call m_fail e.g. || m_fail 2 "Error: (${FUNCNAME})"
     $s	        Add an error trap to a plugin and call m_fail e.g. || m_fail 2 "Error: (${SCRIPT_NAME})"
     $p	        Iterate through exit codes for piped commands and call m_fail if any non zero
