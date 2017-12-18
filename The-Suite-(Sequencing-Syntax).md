@@ -1,4 +1,4 @@
-#Introduction
+# Introduction
 
 MUSE implements a powerful and flexible method of sequencing the remote execution of plugins across a distributed cluster of servers.
 
@@ -22,7 +22,7 @@ The sequence that the MUSE Plugins are executed in is determined by their postit
 
 To run two plugins in a simple sequence where each is run as a foreground job and MUSE waits for each to complete before executing the next, simply list the plugin names on consecutive lines:
 
-###Suite File:
+### Suite File:
 
     m_plugin_1
     m_plugin_2
@@ -33,7 +33,7 @@ Consecutive execution is the most common form of sequencing in MUSE.
 
 When multiple plugins are placed on the same line they are implicitly defined as a group. MUSE groups are executed in parallel and in the background on their target servers:
 
-###Suite File:
+### Suite File:
 
     m_plugin_1 m_plugin_2
     m_plugin_3
@@ -42,11 +42,11 @@ In the example shown, **m_plugin_1** and **m_plugin_2** are executed in parallel
 
 Implicit background groups are useful for launching asynchronous tasks in the background while the main suite moves on with the primary task in hand.
 
-##Run Plugins as Implicit Background Group and Wait for Completion
+## Run Plugins as Implicit Background Group and Wait for Completion
 
 The keyword WAIT is used to force MUSE to wait for an implicit background group to complete:
 
-###Suite File:
+### Suite File:
     m_plugin_1 m_plugin_2 WAIT
     m_plugin_3
 
@@ -54,7 +54,7 @@ In this example, MUSE will wait for the two background plugins, running in paral
 
 ## Run Single Plugin or Suite in Background (explicit)
 
-###Suite File:
+### Suite File:
     m_plugin_1 BG
     m_plugin_2
 
@@ -66,7 +66,7 @@ That is all you need to know in order to master the basic syntax of sequencing p
 
 Let's now see how this simple syntax can be used to express sequences of great complexity by embedding suites within suites...
 
-#Suites 
+# Suites 
 
 Although the syntax is identical for embedding suites within suites as it is for plugins, careful consideration needs to be given to what is actually happening when you do so. 
 
