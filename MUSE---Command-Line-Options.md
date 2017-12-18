@@ -122,7 +122,7 @@ List all Results (-lr)
 
  
 
-Find Last set of Results (-flr):
+### Find Last set of Results (-flr):
 
     [brad@cdx01o .muse_dev]$ muse -flr
 
@@ -140,7 +140,7 @@ Find Last set of Results (-flr):
 
  
 
-Show User Tag encompasses multiple runs until changed:
+### Show User Tag encompasses multiple runs until changed:
 
 If we run the plugin twice, two sets of results are generated under the same demo user tag, but with a unique system tag.
 
