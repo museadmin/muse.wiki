@@ -5,29 +5,29 @@ Here I have added articles to help you get to grips with how MUSE works. The art
 ## User Guide 
 [CMD Line Options](https://github.com/museadmin/muse/wiki/MUSE---Command-Line-Options)
 
-##Developer Guide
+## Developer Guide
 
-###Plugins
+### Plugins
 [The Plugin (Structure)](https://github.com/museadmin/muse/wiki/The-Plugin-(Structure))
 
 [The Plugin (Error Handling)](https://github.com/museadmin/muse/wiki/The-Plugin-(Error-Handling))
 
 [The Plugin (Report Summarisation)](https://github.com/museadmin/muse/wiki/The-Plugin-(Report-Summarisation))
 
-###Suites
+### Suites
 [The Suite (Structure)](https://github.com/museadmin/muse/wiki/The-Suite-(Structure))
 
 [The Suite (Sequencing Syntax)](https://github.com/museadmin/muse/wiki/The-Suite-(Sequencing-Syntax))
 
-###MUSE Variable Handling
+### MUSE Variable Handling
 [MUSE Variables (Introduction-and-Scope)](https://github.com/museadmin/muse/wiki/MUSE-Variables-(Introduction-and-Scope))
 
 [MUSE Variables (Runtime Variables)](https://github.com/museadmin/muse/wiki/MUSE-Variables-%28Runtime-Variables%29)
 
 [MUSE (User Defined Variables)](https://github.com/museadmin/muse/wiki/MUSE---%28User-Defined-Variables%29)
 
-###Low Level Components
+### Low Level Components
 
-##Conventions
+## Conventions
 
-##Design Documents
+## Design Documents
