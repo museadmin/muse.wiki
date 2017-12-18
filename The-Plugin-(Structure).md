@@ -103,23 +103,25 @@ MUSE uses extensive logging when running in debug mode and also logs all errors 
 There are a number of repetitive activities in creating plugins and functions that would be onerous to type in by hand. To alleviate this, shortcuts have been defined in the custom vimrc file for these:
  
 **VI Command Mode Shortcuts**
+
 Shortcut	Result
-    \s	        Drop in a plugin header
-    \h	        Drop in a function or suite header
-    \c	        Drop in a comment block
-    \d	        Drop in a development document template
+
+    \s    Drop in a plugin header
+    \h	  Drop in a function or suite header
+    \c	  Drop in a comment block
+    \d	  Drop in a development document template
  
 
 **VI Insert Mode Abbreviations**
 
 Shortcut	Result
 
-    $e	        Add an error trap in a function and call m_fail e.g. || m_fail 2 "Error: (${FUNCNAME})"
-    $s	        Add an error trap to a plugin and call m_fail e.g. || m_fail 2 "Error: (${SCRIPT_NAME})"
-    $p	        Iterate through exit codes for piped commands and call m_fail if any non zero
-    $m	        Print an evidence marker to include sections of command output in summary evidence report on master
-    $n	        Print an exclusion marker to exclude output from post processing of reports for errors. 
-                e.g. To remove known false positives
+    $e    Add an error trap in a function and call m_fail e.g. || m_fail 2 "Error: (${FUNCNAME})"
+    $s	  Add an error trap to a plugin and call m_fail e.g. || m_fail 2 "Error: (${SCRIPT_NAME})"
+    $p	  Iterate through exit codes for piped commands and call m_fail if any non zero
+    $m	  Print an evidence marker to include sections of command output in summary evidence report on master
+    $n	  Print an exclusion marker to exclude output from post processing of reports for errors. 
+              e.g. To remove known false positives
  
 **Example Plugin**
 
