@@ -106,7 +106,7 @@ Demonstrates that the user tag has been set in the header
 
 ## Finding the Reports / Results
 
-List all Results (-lr)
+### List all Results (-lr)
 
     [brad@cdx01o .muse_dev]$ muse -lr
 
